@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0e15">
+  <title>GateLab · 下载权限实验室</title>
+  <link rel="icon" href="/ui/logo.svg">
+  <link rel="stylesheet" href="/ui/style.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><img src="/ui/logo.svg" width="31" height="34" alt="">GateLab</div>
+      <div class="tagline">下载权限实验室</div>
+      <div class="environment"><a href="/">网站下载</a></div>
+      <button id="guide" class="plain"><i data-icon="book"></i>实验指南</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>下载权限模拟</h1>
+        <p>切换测试身份，验证从身份认证到文件交付的每一步。</p>
+      </div>
+      <button class="outline" id="run" disabled><i data-icon="play"></i><span>运行全部测试</span></button>
+    </div>
+    <div class="workspace">
+      <section class="card configuration">
+        <div class="title">
+          <h2><i data-icon="sliders"></i>请求配置</h2>
+          <button class="plain minor" id="reset" title="重置并运行默认请求"><i data-icon="reset"></i>重置</button>
+        </div>
+        <fieldset class="identity">
+          <legend>测试身份</legend>
+          <div class="roles">
+            <label><input type="radio" name="role" value="guest"><span><i data-icon="user"></i>游客</span></label>
+            <label><input type="radio" name="role" value="unpaid" checked><span><i data-icon="unpaid"></i>未付费</span></label>
+            <label><input type="radio" name="role" value="buyer"><span><i data-icon="buyer"></i>已购买</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>目标资源</legend>
+          <div id="resources"></div>
+        </fieldset>
+        <div class="actions">
+          <button class="outline" id="simulate" disabled><i data-icon="shield"></i><span>发起下载请求</span></button>
+          <button class="primary" id="sample" disabled><i data-icon="download"></i><span>免购买下载样本</span></button>
+        </div>
+        <p id="sampleHint">模拟泄露仅使用本机合成文件，不生成订单。</p>
+      </section>
+      <section class="card decision" aria-live="polite">
+        <div class="title">
+          <h2><i data-icon="pulse"></i>访问判定</h2>
+          <span id="timestamp"></span>
+        </div>
+        <div class="verdict" id="verdict" data-kind="idle">
+          <div class="seal" id="seal"></div>
+          <div class="outcome"><strong id="outcome">准备就绪</strong><span id="why">正在加载测试资源</span></div>
+          <code id="status"></code>
+        </div>
+        <ol id="steps"></ol>
+        <div class="decisionFoot">
+          <div>文件内容 <b id="size">—</b></div>
+          <button class="plain" id="save" hidden><i data-icon="download"></i>保存文件</button>
+          <button class="plain" id="trace" disabled><i data-icon="terminal"></i>请求详情<i data-icon="right"></i></button>
+        </div>
+      </section>
+    </div>
+    <section class="card regressions" id="tests">
+      <div class="title">
+        <h2><i data-icon="layers"></i>安全回归测试<span id="count"></span></h2>
+        <button class="plain" id="examples"><i data-icon="flask"></i>泄露演示</button>
+        <div class="filters" role="group" aria-label="按测试结果筛选">
+          <button aria-pressed="true" data-filter="all">全部</button>
+          <button aria-pressed="false" data-filter="pass">通过</button>
+          <button aria-pressed="false" data-filter="fail">失败</button>
+        </div>
+        <button class="plain" id="export" disabled><i data-icon="export"></i>导出报告</button>
+      </div>
+      <div id="summary" role="status" hidden></div>
+      <div class="tableWrap">
+        <table>
+          <thead><tr>
+            <th>测试场景</th><th>检查类型</th><th>预期状态</th><th>实际状态</th><th>文件内容</th><th>测试结果</th><th></th>
+          </tr></thead>
+          <tbody id="cases"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer><span>GateLab · 仅使用本机合成数据</span><span id="origin"></span></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="title"><h2 id="dialogTitle"></h2><button class="plain" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <template id="instructions">
+    <h3>免购买下载样本</h3>
+    <p>选中“未付费”，点击“免购买下载样本”。普通签发仍返回 403，演示会单独生成一份同内容的合成文件并直接触发浏览器下载。账号不会获得购买记录。</p>
+    <h3>01　比较三种身份</h3>
+    <p>默认演示未付费用户的请求。切换身份或资源后，点击“发起下载请求”。游客应收到 401，未购买该资源的用户应收到 403。已购买账号仅拥有山脊地形数据集。</p>
+    <h3>02　跟踪一次真实请求</h3>
+    <p>打开 Chrome DevTools 的 Network 面板，筛选 Fetch/XHR。先看本机身份切换和签发结果，成功后再看交付响应。请求详情会隐藏 Cookie 和签名参数。请勿分享原始网络记录。</p>
+    <p>每次演示会重建本机测试会话。正常购买流程成功后需点击“保存文件”。拒绝时的 0 B 仅指文件数据，错误消息仍占用响应字节。</p>
+    <h3>03　运行回归测试</h3>
+    <p>点击“运行全部测试”。每项使用独立的服务端测试会话和合成数据，不影响当前的手动演示。展开任意一行可查看判定依据。预期的拒绝也算通过。</p>
+    <h3>实验范围</h3>
+    <p>购买记录、私有存储和交付层均在本机模拟。不会访问外部网站或检查实际云配置。实验结果只说明这里的示例代码执行情况。</p>
+  </template>
+</body>
+</html>

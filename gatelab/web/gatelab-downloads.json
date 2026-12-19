@@ -1,0 +1,6 @@
+{
+  "files": [
+    {"name": "山脊地形数据集", "url": "/examples/ridge.zip"},
+    {"name": "沿海潮汐观测表", "url": "/examples/tide.csv"}
+  ]
+}

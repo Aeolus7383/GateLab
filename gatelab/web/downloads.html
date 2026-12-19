@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0f16">
+  <title>GateLab · 网站下载</title>
+  <link rel="icon" href="/ui/logo.svg">
+  <link rel="stylesheet" href="/ui/style.css">
+  <link rel="stylesheet" href="/ui/downloads.css">
+  <script src="/ui/downloads.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><img src="/ui/logo.svg" width="31" height="34" alt="">GateLab</div>
+      <div class="tagline">网站下载</div>
+      <div class="environment"><a href="/lab">权限实验室　→</a></div>
+    </div>
+  </header>
+  <main class="downloadPage">
+    <h1>网站文件下载</h1>
+    <p>输入网站地址查看可下载的文件，或直接打开网站提供的下载链接。</p>
+    <section class="card address">
+      <div class="modes">
+        <div class="filters" role="group" aria-label="下载方式">
+          <button id="catalog" aria-pressed="true">网站地址</button>
+          <button id="direct" aria-pressed="false">文件直链</button>
+        </div>
+        <button class="plain" id="demo">试用本机示例</button>
+      </div>
+      <form id="entry" autocomplete="off">
+        <div class="inputBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+          </svg>
+          <input id="address" type="text" inputmode="url" placeholder="https://example.com" aria-label="网站或文件网址"
+                 spellcheck="false" autocapitalize="off" maxlength="8192" required aria-describedby="help">
+          <button type="button" id="clear" class="plain" aria-label="清空网址" hidden>×</button>
+        </div>
+        <button type="submit" class="primary" id="submit">读取文件清单</button>
+      </form>
+      <p id="help">只读取站点发布的 gatelab-downloads.json 清单。没有清单时，请选择“文件直链”。</p>
+      <p id="notice" role="status" hidden></p>
+      <div id="results" hidden>
+        <div class="title"><h2>可选文件 <span id="count"></span></h2><span id="site"></span></div>
+        <ul id="files"></ul>
+      </div>
+    </section>
+    <details class="card" id="helpDetails">
+      <summary>如何让我的网站显示文件清单？</summary>
+      <div>
+        <ol>
+          <li><a href="/gatelab-downloads.json" download>下载清单模板</a>，填写文件名和同一网站的下载地址。只列出允许公开展示的条目，文件权限仍由原站核验。</li>
+          <li>上传至网站根目录，文件名为 <code>gatelab-downloads.json</code>。让服务器为这份公开 JSON 清单设置 <code>Access-Control-Allow-Origin: *</code>，无需对文件或私有接口开放跨域。</li>
+          <li>输入网站的 HTTPS 地址并点击“读取文件清单”。需要登录时，请在原网站完成登录或购买。也可以直接使用网站签发的有效下载链接。</li>
+        </ol>
+      </div>
+    </details>
+    <footer>下载由原网站处理。GateLab 不接收你的站点密码，也不会代替你登录。</footer>
+  </main>
+</body>
+</html>

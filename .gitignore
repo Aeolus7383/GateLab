@@ -1,0 +1,7 @@
+.venv/
+.tls/
+__pycache__/
+*.py[cod]
+artifacts/
+.pytest_cache/
+/GateLab.zip
